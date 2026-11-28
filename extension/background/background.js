@@ -41,6 +41,22 @@ function fetch_with_timeout(url, init = {}, ms = 20000) {
   return fetch(url, { ...init, signal: AbortSignal.timeout(ms) });
 }
 
+// Some mobile browsers (Quetta, Orion and other Chromium forks) never show the toolbar popup.
+// On phones and tablets the toolbar button opens the settings page in a tab instead.
+// Firefox for Android and the Safari build show the popup fine, so they keep it.
+(() => {
+  let ua = navigator.userAgent || "";
+  if (!/android|iphone|ipad|ipod|mobile/i.test(ua) || /firefox\//i.test(ua)) return;
+  if (location.protocol === "safari-web-extension:") return;
+  if (!chrome.action?.setPopup || !chrome.action?.onClicked) return;
+  try {
+    Promise.resolve(chrome.action.setPopup({ popup: "" })).catch(() => {});
+    chrome.action.onClicked.addListener(() => {
+      Promise.resolve(chrome.runtime.openOptionsPage?.()).catch(() => {});
+    });
+  } catch {}
+})();
+
 // Re-creating an alarm on every worker wake pushes its next fire time back.
 async function nte_ensure_alarm(name, info) {
   try {
@@ -83,6 +99,7 @@ if (typeof importScripts === "function") {
     importScripts("inbound_trade_webhook_preview.js");
     importScripts("mass_send.js");
     importScripts("problem_report.js");
+    importScripts("routility_ads.js");
   }
 }
 
@@ -3151,6 +3168,11 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     let handled = mass_send_handle_message(message, respond);
     if (handled) return handled;
   }
+  if (
+    typeof routility_ads_handle_message === "function" &&
+    routility_ads_handle_message(message, respond)
+  )
+    return true;
   if (typeof problem_report_handle_message === "function") {
     let handled = problem_report_handle_message(message, respond);
     if (handled) return handled;
