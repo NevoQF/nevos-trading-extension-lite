@@ -93,6 +93,7 @@ if (typeof importScripts === "function") {
   importScripts("../shared/nte_sales_core.js");
   importScripts("trade_notification_card.js");
   importScripts("trade_ads.js");
+  importScripts("wrapped.js");
   if (typeof nte_is_lite !== "function" || !nte_is_lite()) {
     importScripts("../shared/trade_ad_notifications_core.js");
     importScripts("trade_ad_notifications.js");
@@ -2580,6 +2581,53 @@ function rolimons_queue(fn) {
   return task;
 }
 
+// Rolimons' firewall answers playerinfo with a 403 block page for some users while the rest of its
+// API works. That is not a rate limit: skip the endpoint for a while and add the totals up from
+// playerassets and our item values, which gives the same numbers.
+let rolimons_playerinfo_blocked_until = 0;
+const rolimons_playerinfo_blocked_ms = 30 * 60 * 1000;
+
+async function fetch_rolimons_player_totals_from_assets(id) {
+  let res = await fetch_with_timeout(
+    `https://api.rolimons.com/players/v1/playerassets/${id}`,
+    { cache: "no-store" },
+  );
+  rolimons_note(res.status);
+  if (!res.ok) return null;
+  let d = await res.json().catch(() => null);
+  if (d?.success !== true || !d.playerAssets || typeof d.playerAssets !== "object") return null;
+  let item_data = await get_cached_item_data().catch(() => null);
+  if (!item_data?.items) return null;
+  // Rolimons lists dynamic heads by face id; our item values have them under the bundle id.
+  let face_map = await fetch_rolimons_player_face_map().catch(() => ({}));
+  let value = 0;
+  let rap = 0;
+  for (let [asset_id, copies] of Object.entries(d.playerAssets)) {
+    let row = get_rolimons_item(item_data, Number(asset_id));
+    if (!Array.isArray(row) && face_map[asset_id] != null)
+      row = get_rolimons_item(item_data, Number(face_map[asset_id]));
+    if (!Array.isArray(row)) continue;
+    let count = Array.isArray(copies) ? copies.length : 1;
+    let item_rap = Number(row[2]) || 0;
+    rap += count * item_rap;
+    value += count * (Number(row[3]) > 0 ? Number(row[3]) : item_rap);
+  }
+  let privacy_enabled = !!d.playerPrivacyEnabled;
+  let terminated = !!d.playerTerminated;
+  return {
+    ok: true,
+    value,
+    rap,
+    rank: 0,
+    privacy_enabled,
+    terminated,
+    premium: !!d.premium,
+    name: "",
+    data: { success: true, value, rap, name: "", terminated, privacy_enabled },
+    at: Date.now(),
+  };
+}
+
 let rolimons_player_info_cache = new Map();
 // rolimons player info: miss -> inflight (rolimons lane) -> cached (ok) | error (not cached); inflight entry removed in finally
 let rolimons_player_info_inflight = new Map();
@@ -2612,11 +2660,13 @@ async function fetch_rolimons_player_info(user_id) {
   let lookup = async () => {
     try {
       try {
+        if (Date.now() < rolimons_playerinfo_blocked_until) throw new Error("playerinfo blocked");
         let api_res = await fetch_with_timeout(
           `https://api.rolimons.com/players/v1/playerinfo/${id}`,
           { cache: "no-store" },
         );
-        rolimons_note(api_res.status);
+        if (api_res.status === 403) rolimons_playerinfo_blocked_until = Date.now() + rolimons_playerinfo_blocked_ms;
+        else rolimons_note(api_res.status);
         // Rate limited: don't double the load by loading the www page instead.
         if (api_res.status === 429) return { ok: false, error: "rate_limited" };
         if (api_res.ok) {
@@ -2652,6 +2702,13 @@ async function fetch_rolimons_player_info(user_id) {
           }
         }
       } catch {}
+      if (rolimons_backing_off()) return { ok: false, error: "rate_limited" };
+      let from_assets = await fetch_rolimons_player_totals_from_assets(id).catch(() => null);
+      if (from_assets) {
+        rolimons_player_info_cache.set(id, from_assets);
+        prune_rolimons_player_info_cache();
+        return from_assets;
+      }
       if (rolimons_backing_off()) return { ok: false, error: "rate_limited" };
       let res = await fetch_with_timeout(`https://www.rolimons.com/player/${id}`, {
         cache: "no-store",
@@ -3203,6 +3260,9 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     let handled = problem_report_handle_message(message, respond);
     if (handled) return handled;
   }
+  if (typeof wrapped_handle_message === "function" && wrapped_sender_allowed(sender) && wrapped_handle_message(message, respond))
+    return true;
+  if (typeof wrapped_settings_message === "function" && wrapped_settings_message(message, sender, respond)) return true;
 
   if (message?.type === "nte_diag") {
     let list = message.list === "errors" || message.list === "requests" ? message.list : "";
