@@ -1,12 +1,16 @@
 # Privacy Policy
 
-Last updated: Nov 28, 2026
+Last updated: Dec 11, 2026
 
 The extension is designed to run in the browser and keep ordinary settings and feature state in local browser extension storage.
 
 ## Data stored locally
 
 The extension uses local browser extension storage for settings, feature preferences, cached item data, UI state, notification settings, and optional 2FA autofill data.
+
+## Trading Wrapped
+
+Trading Wrapped works out your year in your browser. When you open it, the extension reads your completed trades for the year and your Robux totals for the last 12 months from Roblox, and your public Rolimons profile and Rolimons' public leaderboard. The year's trades are saved in the extension's browser storage so later visits are quick; "Delete the saved copy" on the recap removes them. A goal you set for next year is kept in extension storage. None of this is sent to nevos-extension.com. "Compare with a friend" looks up only the username you type, on Roblox and Rolimons.
 
 ## Optional 2FA autofill
 
