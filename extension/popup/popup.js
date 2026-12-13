@@ -8165,10 +8165,17 @@ async function ms_load_config() {
   return ms_normalize_config(saved[mass_send_config_key]);
 }
 
-async function ms_save_config(next) {
-  let cfg = ms_normalize_config(next);
-  await set_storage({ [mass_send_config_key]: cfg });
-  return cfg;
+// Every change saves only its own fields onto the newest saved setup, one at a time. Saving back a whole
+// setup loaded earlier once put an old item in place of a newer pick, and the run sent the old one.
+let ms_config_saves = Promise.resolve();
+function ms_update_config(changes) {
+  let saved = ms_config_saves.then(async () => {
+    let cfg = ms_normalize_config({ ...(await ms_load_config()), ...changes });
+    await set_storage({ [mass_send_config_key]: cfg });
+    return cfg;
+  });
+  ms_config_saves = saved.catch(() => {});
+  return saved;
 }
 
 function ms_preset_summary(preset) {
@@ -8710,6 +8717,8 @@ function ms_start_polling(root) {
 
 // ms render: idle -> rendering (awaits) -> mounted ; a newer render retires the older one
 let ms_render_run = 0;
+// Why Start was refused; shown by the next panel that mounts.
+let ms_start_note = "";
 
 // Mass Sending answers Roblox's 2-step codes only with the Authenticator App option. The panel checks the
 // account's setting every time it opens and says what to change; it stays quiet when the setting can't be read.
@@ -8807,10 +8816,12 @@ async function render_mass_send_panel(root) {
     return;
   }
 
-  let cfg = await ms_load_config();
   let progress = await ms_send("ms_progress");
   let recent = await ms_send("ms_recent");
   let trade_limit = await ms_send("ms_trade_limit");
+  // The trade limit can take seconds. Load the setup after it, and let only the newest redraw go on.
+  if (run !== ms_render_run) return;
+  let cfg = await ms_load_config();
   if (!trade_limit || typeof trade_limit !== "object") {
     trade_limit = {
       ok: false,
@@ -8826,8 +8837,7 @@ async function render_mass_send_panel(root) {
   let max_trades_cap =
     trades_left != null && trades_left > 0 ? trades_left : 0;
   if (max_trades_cap > 0 && cfg.max_trades > max_trades_cap) {
-    cfg = await ms_save_config({
-      ...cfg,
+    cfg = await ms_update_config({
       max_trades: ms_clamp_max_trades(cfg.max_trades, max_trades_cap),
     });
   }
@@ -8959,6 +8969,7 @@ async function render_mass_send_panel(root) {
   }
 
   if (run !== ms_render_run) return;
+  let shown_items = JSON.stringify([cfg.offer_slots, cfg.request_slots]);
   root.innerHTML = `
     <div class="ta-card">
       <div class="ta-card-head">
@@ -9181,6 +9192,12 @@ async function render_mass_send_panel(root) {
   `;
 
   ms_update_progress_ui(root, progress);
+  if (ms_start_note) {
+    let line = root.querySelector("#ms-progress-line");
+    line.textContent = ms_start_note;
+    line.classList.add("ta-err");
+    ms_start_note = "";
+  }
   if (progress?.running) ms_start_polling(root);
   void ms_paint_results(root, false);
   void trade_ads_fill_thumbnails(root);
@@ -9260,9 +9277,27 @@ async function render_mass_send_panel(root) {
     });
   });
 
-  async function refresh(next_cfg) {
-    cfg = await ms_save_config(next_cfg || cfg);
+  async function refresh(changes) {
+    cfg = { ...cfg, ...changes };
+    cfg = await ms_update_config(changes);
     await render_mass_send_panel(root);
+  }
+
+  // The saved setup when it is what this panel shows, else null. It can move on without the panel: a change
+  // whose redraw is still loading, or another settings window. Then nothing starts and the panel redraws.
+  async function shown_setup() {
+    let saved = await ms_update_config({}); // after any save still on its way
+    let robux_shown = (id) => ms_clamp_robux(root.querySelector(id)?.value);
+    if (
+      run === ms_render_run &&
+      JSON.stringify([saved.offer_slots, saved.request_slots]) === shown_items &&
+      saved.offer_robux === robux_shown("#ms-offer-robux") &&
+      saved.request_robux === robux_shown("#ms-request-robux")
+    )
+      return saved;
+    ms_start_note = "Your trade just changed. Check it, then try again.";
+    await render_mass_send_panel(root);
+    return null;
   }
 
   function sync_preset_editor_ui(editor_index) {
@@ -9285,7 +9320,7 @@ async function render_mass_send_panel(root) {
       let index = Math.max(0, Math.min(3, Number(btn.dataset.msPresetIndex) || 0));
       if (index === cfg.preset_editor_index) return;
       sync_preset_editor_ui(index);
-      void ms_save_config({ ...cfg, preset_editor_index: index });
+      void ms_update_config({ preset_editor_index: index });
     });
   });
 
@@ -9301,14 +9336,13 @@ async function render_mass_send_panel(root) {
       },
       cfg.preset_editor_index,
     );
-    await refresh({ ...cfg, presets });
+    await refresh({ presets });
   });
 
   root.querySelector("#ms-preset-load")?.addEventListener("click", async () => {
     let preset = cfg.presets[cfg.preset_editor_index];
     if (!preset) return;
     await refresh({
-      ...cfg,
       offer_slots: preset.offer_slots,
       request_slots: preset.request_slots,
       offer_robux: preset.offer_robux,
@@ -9319,15 +9353,12 @@ async function render_mass_send_panel(root) {
   root.querySelector("#ms-preset-clear")?.addEventListener("click", async () => {
     let presets = ms_normalize_presets(cfg.presets);
     presets[cfg.preset_editor_index] = null;
-    await refresh({ ...cfg, presets });
+    await refresh({ presets });
   });
 
   root.querySelector("#ms-config-toggle")?.addEventListener("click", async () => {
     let next_open = !cfg.config_open;
-    cfg = await ms_save_config({
-      ...(await ms_load_config()),
-      config_open: next_open,
-    });
+    cfg = await ms_update_config({ config_open: next_open });
     let wrap = root.querySelector(".ms-config");
     let body = root.querySelector("#ms-config-body");
     let toggle = root.querySelector("#ms-config-toggle");
@@ -9391,8 +9422,7 @@ async function render_mass_send_panel(root) {
     let request_robux = ms_clamp_robux(
       root.querySelector("#ms-request-robux")?.value,
     );
-    cfg = await ms_save_config({
-      ...(await ms_load_config()),
+    cfg = await ms_update_config({
       online_hours: hours,
       max_trades: max_trades > 0 ? max_trades : cfg.max_trades,
       avoid_recent_days,
@@ -9502,12 +9532,12 @@ async function render_mass_send_panel(root) {
     void persist_filters();
   });
   root.querySelector("#ms-gap")?.addEventListener("change", async (event) => {
-    cfg = await ms_save_config({ ...(await ms_load_config()), gap_seconds: Number(event.target.value) });
+    cfg = await ms_update_config({ gap_seconds: Number(event.target.value) });
     let summary_el = root.querySelector("#ms-config-summary");
     if (summary_el) summary_el.textContent = ms_config_summary(cfg);
   });
   root.querySelector("#ms-cancel-days")?.addEventListener("change", async (event) => {
-    cfg = await ms_save_config({ ...(await ms_load_config()), cancel_after_days: Number(event.target.value) });
+    cfg = await ms_update_config({ cancel_after_days: Number(event.target.value) });
     void ms_send("ms_sync_cancel");
   });
   root.querySelector("#ms-forget")?.addEventListener("click", async (event) => {
@@ -9527,10 +9557,7 @@ async function render_mass_send_panel(root) {
 
   root.querySelector("#ms-blocklist-toggle")?.addEventListener("click", async () => {
     let next_open = !cfg.blocklist_open;
-    cfg = await ms_save_config({
-      ...(await ms_load_config()),
-      blocklist_open: next_open,
-    });
+    cfg = await ms_update_config({ blocklist_open: next_open });
     let wrap = root.querySelector(".ms-blocklist");
     let body = root.querySelector("#ms-blocklist-body");
     let toggle = root.querySelector("#ms-blocklist-toggle");
@@ -9623,7 +9650,6 @@ async function render_mass_send_panel(root) {
         kind: "ok",
       };
       await refresh({
-        ...cfg,
         blocked_users: merged.users,
         config_open: true,
         blocklist_open: true,
@@ -9657,7 +9683,6 @@ async function render_mass_send_panel(root) {
       if (input) input.value = "";
       ms_blocklist_io_flash = { message: `Blocked ${user.name}.`, kind: "ok" };
       await refresh({
-        ...cfg,
         blocked_users: blocked,
         config_open: true,
         blocklist_open: true,
@@ -9688,7 +9713,6 @@ async function render_mass_send_panel(root) {
         (row) => row.user_id !== id,
       );
       await refresh({
-        ...cfg,
         blocked_users: blocked,
         config_open: true,
         blocklist_open: true,
@@ -9713,7 +9737,6 @@ async function render_mass_send_panel(root) {
     }
     let count = ms_normalize_blocked_users(cfg.blocked_users).length;
     await refresh({
-      ...cfg,
       blocked_users: [],
       config_open: true,
       blocklist_open: true,
@@ -9742,7 +9765,7 @@ async function render_mass_send_panel(root) {
         onPick: async (id) => {
           let slots = cfg.offer_slots.slice();
           slots[idx] = Number(id) || null;
-          await refresh({ ...cfg, offer_slots: slots });
+          await refresh({ offer_slots: slots });
         },
         reloadInventory: async () => {
           ms_reset_inventory_session();
@@ -9768,7 +9791,7 @@ async function render_mass_send_panel(root) {
         onPick: async (id) => {
           let slots = cfg.request_slots.slice();
           slots[idx] = Number(id) || null;
-          await refresh({ ...cfg, request_slots: slots });
+          await refresh({ request_slots: slots });
         },
       });
     });
@@ -9782,11 +9805,11 @@ async function render_mass_send_panel(root) {
       if (side === "offer") {
         let slots = cfg.offer_slots.slice();
         slots[idx] = null;
-        void refresh({ ...cfg, offer_slots: slots });
+        void refresh({ offer_slots: slots });
       } else {
         let slots = cfg.request_slots.slice();
         slots[idx] = null;
-        void refresh({ ...cfg, request_slots: slots });
+        void refresh({ request_slots: slots });
       }
     });
   });
@@ -9802,6 +9825,7 @@ async function render_mass_send_panel(root) {
       return;
     }
 
+    if (!(await shown_setup())) return;
     await persist_filters();
     let offer_count = cfg.offer_slots.filter((x) => x != null).length;
     let request_count = cfg.request_slots.filter((x) => x != null).length;
@@ -9818,8 +9842,7 @@ async function render_mass_send_panel(root) {
       ms_sync_trade_limit_ui(fresh_limit);
       let left = Math.max(0, Number(fresh_limit.remaining));
       if (left > 0 && cfg.max_trades > left) {
-        cfg = await ms_save_config({
-          ...cfg,
+        cfg = await ms_update_config({
           max_trades: ms_clamp_max_trades(cfg.max_trades, left),
         });
         let max_el = root.querySelector("#ms-max-trades");
@@ -9831,9 +9854,13 @@ async function render_mass_send_panel(root) {
         }
       }
     }
-    let confirmed = await ms_confirm_start(cfg, slot_metrics);
+    let setup = await shown_setup();
+    if (!setup) return;
+    // The run gets exactly what the confirm window lists.
+    let run_config = ms_start_config(setup);
+    let confirmed = await ms_confirm_start(run_config, slot_metrics);
     if (!confirmed) return;
-    let start_res = await ms_send("ms_start", { config: ms_start_config(cfg) });
+    let start_res = await ms_send("ms_start", { config: run_config });
     if (!start_res || start_res.ok === false) {
       let line = root.querySelector("#ms-progress-line");
       if (line) {
@@ -9854,6 +9881,7 @@ async function render_mass_send_panel(root) {
   // Same checks as a run, nothing sent: the list shows who would get the trade.
   root.querySelector("#ms-test")?.addEventListener("click", async () => {
     if ((await ms_send("ms_progress"))?.running) return;
+    if (!(await shown_setup())) return;
     await persist_filters();
     let line = root.querySelector("#ms-progress-line");
     let say = (text) => {
@@ -9864,7 +9892,9 @@ async function render_mass_send_panel(root) {
     if (!cfg.offer_slots.some((x) => x != null) || !cfg.request_slots.some((x) => x != null)) {
       return say("Add at least one offer and one request item.");
     }
-    let res = await ms_send("ms_start", { config: ms_start_config(cfg, true) });
+    let setup = await shown_setup();
+    if (!setup) return;
+    let res = await ms_send("ms_start", { config: ms_start_config(setup, true) });
     if (!res || res.ok === false) return say(res?.error || "Couldn't reach the extension. Try again.");
     ms_update_progress_ui(root, await ms_send("ms_progress"));
     ms_start_polling(root);
@@ -9898,7 +9928,7 @@ async function open_import_from_hash() {
   }
   // The import button sits inside Config → Block list; open both so it shows.
   try {
-    await ms_save_config({ ...(await ms_load_config()), config_open: true, blocklist_open: true });
+    await ms_update_config({ config_open: true, blocklist_open: true });
   } catch {}
   globalThis.__nte_actions_active_category = "mass";
   globalThis.__nte_import_hint = "mass";
