@@ -4,6 +4,7 @@ const NTE_LITE_DROP_OPTION_PATHS = [
   "show-usd-values",
   "analyze-trade",
   "quick-proof",
+  "trader-reviews",
 ];
 
 function nte_is_lite() {
