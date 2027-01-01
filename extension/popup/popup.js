@@ -23,7 +23,7 @@ const chevron_svg =
 
 const option_groups = nte_filter_option_groups(
   JSON.parse(
-    '["Values",{"name":"Values to use","enabledByDefault":true,"path":"values-to-use"},{"name":"Values on Trading Window","enabledByDefault":true,"path":"values-on-trading-window"},{"name":"Values on Trade Lists","enabledByDefault":true,"path":"values-on-trade-lists"},{"name":"Partner Value on Trade Lists","enabledByDefault":true,"path":"partner-value-on-trade-lists"},{"name":"Values on Catalog Pages","enabledByDefault":true,"path":"values-on-catalog-pages"},{"name":"Values on User Pages","enabledByDefault":true,"path":"values-on-user-pages"},{"name":"Show Routility USD Values","enabledByDefault":false,"path":"show-usd-values"},{"name":"USD on Rolimons Pages","enabledByDefault":true,"path":"rolimons-usd-values"},"Trading",{"name":"Trade Win/Loss Stats","enabledByDefault":true,"path":"trade-win-loss-stats"},{"name":"Show Win/Loss Percentages","enabledByDefault":true,"path":"show-win-loss-percentages"},{"name":"Fast Trade Loading","enabledByDefault":true,"path":"fast-trade-loading"},{"name":"Colorblind Mode","enabledByDefault":false,"path":"colorblind-profit-mode"},{"name":"Trade Window Search","enabledByDefault":true,"path":"trade-window-search"},{"name":"Duplicate Trade Warning","enabledByDefault":true,"path":"duplicate-trade-warning"},{"name":"Miss Send Warning","enabledByDefault":true,"path":"miss-send-warning"},{"name":"Show Quick Decline Button","enabledByDefault":true,"path":"show-quick-decline-button"},{"name":"Show Trade Lock Button","enabledByDefault":false,"path":"show-trade-lock-button"},{"name":"Relative Trade Times","enabledByDefault":true,"path":"relative-trade-times"},{"name":"Analyze Trade","enabledByDefault":true,"path":"analyze-trade"},{"name":"Counter Trade Choices","enabledByDefault":true,"path":"counter-trade-choices"},{"name":"Quick Proof","enabledByDefault":true,"path":"quick-proof"},{"name":"Reseller Trade Button","enabledByDefault":true,"path":"reseller-trade-button"},{"name":"Roblox New UI Compatible","enabledByDefault":true,"path":"roblox-new-ui-compatible"},"Trade Notifications",{"name":"Inbound Trade Notifications","enabledByDefault":false,"path":"inbound-trade-notifications"},{"name":"Declined Trade Notifications","enabledByDefault":false,"path":"declined-trade-notifications"},{"name":"Completed Trade Notifications","enabledByDefault":false,"path":"completed-trade-notifications"},"Item Flags",{"name":"Flag Rare Items","enabledByDefault":true,"path":"flag-rare-items"},{"name":"Flag Projected Items","enabledByDefault":true,"path":"flag-projected-items"},{"name":"Show Demand Score","enabledByDefault":false,"path":"show-demand-score"},"Links",{"name":"Add Item Profile Links","enabledByDefault":true,"path":"add-item-profile-links"},{"name":"Add Item Ownership Buttons","enabledByDefault":true,"path":"add-uaid-links"},{"name":"Add User Profile Links","enabledByDefault":true,"path":"add-user-profile-links"},"Other",{"name":"Post-Tax Trade Values","enabledByDefault":true,"path":"post-tax-trade-values"},{"name":"Mobile Trade Items Button","enabledByDefault":true,"path":"mobile-trade-items-button"},{"name":"Disable Win/Loss Stats RAP","enabledByDefault":false,"path":"disable-win-loss-stats-rap"},{"name":"Quick Item Search","enabledByDefault":true,"path":"quick-item-search"},{"name":"Quick User Search","enabledByDefault":true,"path":"quick-user-search"},{"name":"Trader Reviews","enabledByDefault":true,"path":"trader-reviews"},{"name":"Fix Rolimons Pages","enabledByDefault":true,"path":"fix-rolimons-pages"}]',
+    '["Values",{"name":"Values to use","enabledByDefault":true,"path":"values-to-use"},{"name":"Values on Trading Window","enabledByDefault":true,"path":"values-on-trading-window"},{"name":"Values on Trade Lists","enabledByDefault":true,"path":"values-on-trade-lists"},{"name":"Partner Value on Trade Lists","enabledByDefault":true,"path":"partner-value-on-trade-lists"},{"name":"Values on Catalog Pages","enabledByDefault":true,"path":"values-on-catalog-pages"},{"name":"Values on User Pages","enabledByDefault":true,"path":"values-on-user-pages"},{"name":"Show Routility USD Values","enabledByDefault":false,"path":"show-usd-values"},{"name":"USD on Rolimons Pages","enabledByDefault":true,"path":"rolimons-usd-values"},"Trading",{"name":"Trade Win/Loss Stats","enabledByDefault":true,"path":"trade-win-loss-stats"},{"name":"Show Win/Loss Percentages","enabledByDefault":true,"path":"show-win-loss-percentages"},{"name":"Fast Trade Loading","enabledByDefault":true,"path":"fast-trade-loading"},{"name":"Colorblind Mode","enabledByDefault":false,"path":"colorblind-profit-mode"},{"name":"Trade Window Search","enabledByDefault":true,"path":"trade-window-search"},{"name":"Duplicate Trade Warning","enabledByDefault":true,"path":"duplicate-trade-warning"},{"name":"Miss Send Warning","enabledByDefault":true,"path":"miss-send-warning"},{"name":"Show Quick Decline Button","enabledByDefault":true,"path":"show-quick-decline-button"},{"name":"Show Trade Lock Button","enabledByDefault":false,"path":"show-trade-lock-button"},{"name":"Relative Trade Times","enabledByDefault":true,"path":"relative-trade-times"},{"name":"Analyze Trade","enabledByDefault":true,"path":"analyze-trade"},{"name":"Counter Trade Choices","enabledByDefault":true,"path":"counter-trade-choices"},{"name":"Quick Proof","enabledByDefault":true,"path":"quick-proof"},{"name":"Reseller Trade Button","enabledByDefault":true,"path":"reseller-trade-button"},{"name":"Roblox New UI Compatible","enabledByDefault":true,"path":"roblox-new-ui-compatible"},"Trade Notifications",{"name":"Inbound Trade Notifications","enabledByDefault":false,"path":"inbound-trade-notifications"},{"name":"Declined Trade Notifications","enabledByDefault":false,"path":"declined-trade-notifications"},{"name":"Completed Trade Notifications","enabledByDefault":false,"path":"completed-trade-notifications"},"Item Flags",{"name":"Flag Rare Items","enabledByDefault":true,"path":"flag-rare-items"},{"name":"Flag Projected Items","enabledByDefault":true,"path":"flag-projected-items"},{"name":"Show Demand Score","enabledByDefault":false,"path":"show-demand-score"},"Links",{"name":"Add Item Profile Links","enabledByDefault":true,"path":"add-item-profile-links"},{"name":"Add Item Ownership Buttons","enabledByDefault":true,"path":"add-uaid-links"},{"name":"Add User Profile Links","enabledByDefault":true,"path":"add-user-profile-links"},"Other",{"name":"Post-Tax Trade Values","enabledByDefault":true,"path":"post-tax-trade-values"},{"name":"Mobile Trade Items Button","enabledByDefault":true,"path":"mobile-trade-items-button"},{"name":"Disable Win/Loss Stats RAP","enabledByDefault":false,"path":"disable-win-loss-stats-rap"},{"name":"Quick Item Search","enabledByDefault":true,"path":"quick-item-search"},{"name":"Quick User Search","enabledByDefault":true,"path":"quick-user-search"},{"name":"Trader Reviews","enabledByDefault":true,"path":"trader-reviews"},{"name":"Fix Rolimons Pages","enabledByDefault":true,"path":"fix-rolimons-pages"},{"name":"Exact Trade Ad Counts","enabledByDefault":true,"path":"exact-trade-ad-counts"}]',
   ),
 );
 
@@ -1201,6 +1201,24 @@ function get_extension_store_review_info() {
   return null;
 }
 
+// Shown on the main tab and in Mass Send; closing it once closes both.
+function store_review_banner_config() {
+  let store = get_extension_store_review_info();
+  if (!store) return null;
+  return {
+    storageKey: nte_rate_banner_dismissed_key,
+    className: "nte-rate-banner",
+    closeSelector: ".nte-rate-banner-close",
+    html: `
+      <div class="nte-rate-banner-text">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span>Enjoying the extension? <a href="${escape_html_attr(store.url)}" data-open-new-tab="true" rel="noopener noreferrer">Leave a quick review</a> on the ${escape_html(store.label)} if you like it.</span>
+      </div>
+      <button type="button" class="nte-rate-banner-close" title="Dismiss">×</button>
+    `,
+  };
+}
+
 async function append_options_prompt_banner(container, config) {
   let storage_key = config.storageKey;
   let dismissed = await get_storage([storage_key]);
@@ -1213,7 +1231,8 @@ async function append_options_prompt_banner(container, config) {
     .querySelector(config.closeSelector)
     .addEventListener("click", async () => {
       await set_storage({ [storage_key]: true });
-      banner.remove();
+      // The review banner can be on two tabs at once.
+      for (let shown of document.querySelectorAll(`.${config.className}`)) shown.remove();
     });
   container.append(banner);
 }
@@ -1325,7 +1344,7 @@ function render_about_review_cta() {
   root.innerHTML = `
     <a href="${store_url}" data-open-new-tab="true" rel="noopener noreferrer" class="review-cta">
       <div class="review-cta-kicker">${store_label}</div>
-      <div class="review-cta-title">Please rate the extension 5* and leave a review</div>
+      <div class="review-cta-title">Leave a review</div>
       <div class="review-cta-copy">If this extension helps, a quick review helps too.</div>
     </a>
   `;
@@ -4899,21 +4918,8 @@ async function render_options() {
     `,
   });
 
-  let store = get_extension_store_review_info();
-  if (store) {
-    await append_options_prompt_banner(banners, {
-      storageKey: nte_rate_banner_dismissed_key,
-      className: "nte-rate-banner",
-      closeSelector: ".nte-rate-banner-close",
-      html: `
-        <div class="nte-rate-banner-text">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <span>Enjoying the extension? <a href="${escape_html_attr(store.url)}" data-open-new-tab="true" rel="noopener noreferrer">Leave a quick review</a> on the ${escape_html(store.label)} if you like it.</span>
-        </div>
-        <button type="button" class="nte-rate-banner-close" title="Dismiss">×</button>
-      `,
-    });
-  }
+  const review_banner = store_review_banner_config();
+  if (review_banner) await append_options_prompt_banner(banners, review_banner);
 
   const option_names = [
     ...get_option_names(),
@@ -7710,8 +7716,6 @@ function render_bulk_cancel_into(bulk_inner) {
 }
 
 const mass_send_config_key = "mass_send_config";
-const mass_send_rate_unlocked_key = "mass_send_rate_unlocked";
-const mass_send_rate_store_opened_key = "mass_send_rate_store_opened";
 let ms_poll_timer = null;
 let ms_inventory_session_items = null;
 let ms_inventory_session_promise = null;
@@ -7833,6 +7837,7 @@ function ms_default_config() {
     avoid_recent_days: 2,
     max_owned_days: 0,
     skip_richest: 0,
+    skip_friends: false,
     gap_seconds: 3,
     cancel_after_days: 0,
     blocked_users: [],
@@ -8147,6 +8152,7 @@ function ms_normalize_config(raw) {
       cfg.max_owned_days != null ? cfg.max_owned_days : base.max_owned_days,
     ),
     skip_richest: ms_clamp_skip_richest(cfg.skip_richest),
+    skip_friends: cfg.skip_friends === true,
     gap_seconds: ms_gap_options.some(([s]) => s === Number(cfg.gap_seconds)) ? Number(cfg.gap_seconds) : base.gap_seconds,
     cancel_after_days: ms_cancel_options.some(([d]) => d === Number(cfg.cancel_after_days))
       ? Number(cfg.cancel_after_days)
@@ -8405,6 +8411,7 @@ function ms_config_summary(cfg) {
   if (owned > 0) parts.push(`own ≤${owned}d`);
   let richest = ms_clamp_skip_richest(cfg?.skip_richest);
   if (richest > 0) parts.push(`skip top ${richest}`);
+  if (cfg?.skip_friends === true) parts.push("skip friends");
   let gap = Number(cfg?.gap_seconds);
   if (gap > 3) parts.push(gap < 60 ? `${gap}s apart` : `${gap / 60}m apart`);
   if (blocked > 0) parts.push(`${blocked} blocked`);
@@ -8465,7 +8472,10 @@ function ms_progress_text(progress) {
     return reason;
   }
   if (progress.test && progress.phase === "done") {
-    return `Test run: ${progress.sent || 0} would get this trade, ${progress.skipped || 0} skipped${ms_skip_reasons_text(progress)}. Nothing was sent.`;
+    let doubt = progress.sender_doubt
+      ? ` Roblox also said your account may not be able to trade (${progress.sender_doubt}). That's often wrong, and a real run stops by itself if it's true.`
+      : "";
+    return `Test run: ${progress.sent || 0} would get this trade, ${progress.skipped || 0} skipped${ms_skip_reasons_text(progress)}. Nothing was sent.${doubt}`;
   }
   if (progress.total > 0 || progress.sent > 0 || progress.failed > 0) {
     return `Done — ${progress.sent || 0} sent, ${progress.skipped || 0} skipped${ms_skip_reasons_text(progress)}, ${progress.failed || 0} failed`;
@@ -8678,6 +8688,7 @@ function ms_start_config(cfg, test = false) {
     avoid_recent_days: cfg.avoid_recent_days,
     max_owned_days: cfg.max_owned_days,
     skip_richest: cfg.skip_richest,
+    skip_friends: cfg.skip_friends,
     gap_seconds: cfg.gap_seconds,
     blocked_users: cfg.blocked_users,
     test,
@@ -8763,55 +8774,6 @@ async function render_mass_send_panel(root) {
   if (typeof nte_is_lite === "function" && nte_is_lite()) {
     root.dataset.msMounted = "1";
     root.innerHTML = `<div class="ta-notifs-empty-card ta-notifs-lite-card"><div class="ta-notifs-lite-badge">LITE</div><p class="ta-notifs-empty-title">Mass Sending needs Full</p><p class="ta-notifs-empty-copy">LITE stays fully client-side. Grab the full extension to mass-send trades to recent owners.</p><a class="ta-notifs-lite-link" href="https://nevos-extension.com" target="_blank" rel="noopener noreferrer" data-open-new-tab="true">Get Full on nevos-extension.com</a></div>`;
-    return;
-  }
-
-  let store = get_extension_store_review_info();
-  let unlock_st = await get_storage([
-    mass_send_rate_unlocked_key,
-    mass_send_rate_store_opened_key,
-  ]);
-  let rate_unlocked = !!unlock_st[mass_send_rate_unlocked_key];
-  let store_opened = !!unlock_st[mass_send_rate_store_opened_key];
-  if (run !== ms_render_run) return;
-  if (!store) {
-    // No store page for this runtime — don't brick Mass Sending.
-    if (!rate_unlocked) {
-      await set_storage({ [mass_send_rate_unlocked_key]: true });
-      rate_unlocked = true;
-    }
-  } else if (!rate_unlocked) {
-    root.dataset.msMounted = "1";
-    root.innerHTML = `<div class="ms-rate-gate">
-      <div class="ms-rate-gate-glow" aria-hidden="true"></div>
-      <div class="ms-rate-gate-stars" aria-hidden="true">
-        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-      </div>
-      <div class="ms-rate-gate-kicker">${escape_html(store.label)}</div>
-      <h3 class="ms-rate-gate-title">Unlock Mass Sending</h3>
-      <p class="ms-rate-gate-copy">Rate the extension <strong>5 stars</strong> and leave a short review. Then come back here.</p>
-      <a href="${escape_html_attr(store.url)}" data-open-new-tab="true" rel="noopener noreferrer" class="ms-rate-gate-cta" id="ms-rate-open">
-        <span class="ms-rate-gate-cta-star" aria-hidden="true">★</span>
-        Rate 5 stars on ${escape_html(store.label)}
-      </a>
-      <button type="button" class="ms-rate-gate-unlock${store_opened ? " is-shown" : ""}" id="ms-rate-unlock"${store_opened ? "" : " hidden"}>I've rated 5 stars</button>
-    </div>`;
-    bind_popup_external_links();
-    let open_btn = root.querySelector("#ms-rate-open");
-    let unlock_btn = root.querySelector("#ms-rate-unlock");
-    open_btn?.addEventListener("click", () => {
-      void set_storage({ [mass_send_rate_store_opened_key]: true });
-      if (!unlock_btn) return;
-      unlock_btn.classList.add("is-shown");
-      unlock_btn.hidden = false;
-    });
-    unlock_btn?.addEventListener("click", async () => {
-      await set_storage({
-        [mass_send_rate_unlocked_key]: true,
-        [mass_send_rate_store_opened_key]: true,
-      });
-      await render_mass_send_panel(root);
-    });
     return;
   }
 
@@ -8967,6 +8929,9 @@ async function render_mass_send_panel(root) {
     recent_items = `<div class="ta-recent-empty">No mass sends yet.</div>`;
   }
 
+  let banners = document.createDocumentFragment();
+  let review_banner = store_review_banner_config();
+  if (review_banner) await append_options_prompt_banner(banners, review_banner);
   if (run !== ms_render_run) return;
   let shown_items = JSON.stringify([cfg.offer_slots, cfg.request_slots]);
   root.innerHTML = `
@@ -9068,6 +9033,16 @@ async function render_mass_send_panel(root) {
               <input type="number" id="ms-skip-richest" min="0" max="1000" step="50" value="${cfg.skip_richest}" />
               <span class="ms-config-suffix">players</span>
             </span>
+          </label>
+          <label class="ms-config-row">
+            <span class="ms-config-row-label">
+              Skip friends
+              ${ms_field_help_html(
+                "About skip friends",
+                "Don’t send to anyone on your Roblox friends list. The list is read fresh at the start of every run.",
+              )}
+            </span>
+            <span class="ta-switch"><input type="checkbox" id="ms-skip-friends" ${cfg.skip_friends ? "checked" : ""}/><span class="ta-switch-knob" aria-hidden="true"></span></span>
           </label>
           <label class="ms-config-row">
             <span class="ms-config-row-label">
@@ -9203,6 +9178,7 @@ async function render_mass_send_panel(root) {
   void ms_fill_user_avatars(root);
   void paint_ms_two_step_notice(root, run);
   if (typeof init_tap_tooltips === "function") init_tap_tooltips(root);
+  root.prepend(banners);
   bind_popup_external_links();
 
   async function ms_submit_2fa() {
@@ -9529,6 +9505,11 @@ async function render_mass_send_panel(root) {
   });
   root.querySelector("#ms-skip-richest")?.addEventListener("change", () => {
     void persist_filters();
+  });
+  root.querySelector("#ms-skip-friends")?.addEventListener("change", async (event) => {
+    cfg = await ms_update_config({ skip_friends: event.target.checked });
+    let summary_el = root.querySelector("#ms-config-summary");
+    if (summary_el) summary_el.textContent = ms_config_summary(cfg);
   });
   root.querySelector("#ms-gap")?.addEventListener("change", async (event) => {
     cfg = await ms_update_config({ gap_seconds: Number(event.target.value) });
@@ -9863,11 +9844,7 @@ async function render_mass_send_panel(root) {
     if (!start_res || start_res.ok === false) {
       let line = root.querySelector("#ms-progress-line");
       if (line) {
-        // The background only sends this exact error for the rate gate.
-        let rate_gated = /rate the extension/i.test(start_res?.error || "");
-        line.textContent = rate_gated
-          ? "Rate the extension 5 stars to unlock Mass Sending."
-          : start_res?.error || "Couldn't reach the extension. Try again.";
+        line.textContent = start_res?.error || "Couldn't reach the extension. Try again.";
         line.classList.add("ta-err");
       }
       return;
@@ -9910,12 +9887,13 @@ refresh_all_panels().then(() => maybe_focus_mass_send_2fa()).then(open_import_fr
 // Opened by open_import_in_tab: land on the import button with a short note.
 async function open_import_from_hash() {
   let target = location.hash.slice(1);
-  if (target !== "settings-import" && target !== "mass-import" && target !== "alerts-import") return;
+  if (target !== "settings-import" && target !== "mass-import" && target !== "alerts-import" && target !== "alerts") return;
   history.replaceState(null, "", location.pathname);
-  if (target === "alerts-import") {
+  // "alerts" is where a trade ad notification lands.
+  if (target === "alerts-import" || target === "alerts") {
     // The import button is in Ads → Trade Ad Notifications → Settings; the alerts panel opens it once loaded.
     globalThis.__nte_ads_active_category = "notifs";
-    globalThis.__nte_import_hint = "alerts";
+    if (target === "alerts-import") globalThis.__nte_import_hint = "alerts";
     document.querySelector('.tab[data-tab="tradeads"]')?.click();
     return;
   }
