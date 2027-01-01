@@ -5,6 +5,7 @@ const NTE_LITE_DROP_OPTION_PATHS = [
   "analyze-trade",
   "quick-proof",
   "trader-reviews",
+  "exact-trade-ad-counts",
 ];
 
 function nte_is_lite() {

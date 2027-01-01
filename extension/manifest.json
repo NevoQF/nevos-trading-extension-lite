@@ -207,7 +207,9 @@
         "https://www.rolimons.com/itemtrades",
         "https://www.rolimons.com/itemtrades*",
         "https://rolimons.com/itemtrades",
-        "https://rolimons.com/itemtrades*"
+        "https://rolimons.com/itemtrades*",
+        "https://www.rolimons.com/bundletrades/*",
+        "https://rolimons.com/bundletrades/*"
       ],
       "run_at": "document_idle"
     },
@@ -216,7 +218,8 @@
         "shared/browser_compat.js",
         "shared/build_variant.js",
         "content/catalog_item_intel.js",
-        "content/rolimons_item_page.js"
+        "content/rolimons_item_page.js",
+        "content/rolimons_trade_ads_extras.js"
       ],
       "matches": [
         "https://www.rolimons.com/item/*",
@@ -241,6 +244,7 @@
     {
       "js": [
         "shared/browser_compat.js",
+        "shared/build_variant.js",
         "content/rolimons_trade_ads_extras.js"
       ],
       "matches": [
@@ -249,7 +253,9 @@
         "https://rolimons.com/trades",
         "https://rolimons.com/trades*",
         "https://www.rolimons.com/itemtrades/*",
-        "https://rolimons.com/itemtrades/*"
+        "https://rolimons.com/itemtrades/*",
+        "https://www.rolimons.com/bundletrades/*",
+        "https://rolimons.com/bundletrades/*"
       ],
       "run_at": "document_idle"
     }
